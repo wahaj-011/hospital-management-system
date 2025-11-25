@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors - Hospital Management System</title>
+    <script>
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <button class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false" id="sidebarToggle">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+    <div class="sidebar-overlay"></div>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 style="margin-bottom: 2rem; color: var(--primary-color);">Hospital Management System</h2>
+            <nav>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="patients.html" class="nav-link">Patients</a>
+                <a href="doctors.html" class="nav-link active">Doctors</a>
+                <a href="appointments.html" class="nav-link">Appointments</a>
+                <a href="#" id="logoutBtn" class="nav-link"
+                    style="margin-top: 2rem; color: var(--danger-color);">Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-center">
+                    <div class="header-logo">
+                        <img src="images/header-logo.png" alt="Header Logo">
+                    </div>
+                    <h1>Doctors Management</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" onclick="openModal()" aria-label="Add new doctor">+ Add
+                        Doctor</button>
+                    <button class="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="card">
+                <div class="table-container">
+                    <table id="doctorsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Specialization</th>
+                                <th>Availability</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" role="dialog" aria-labelledby="modalTitle" aria-modal="true"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center;">
+        <div class="card" style="width: 100%; max-width: 500px;">
+            <h2 id="modalTitle" style="margin-bottom: 1.5rem;">Add Doctor</h2>
+            <form id="doctorForm">
+                <input type="hidden" name="id">
+                <div class="form-group">
+                    <label class="form-label" for="doctor-name">Name</label>
+                    <input type="text" name="name" id="doctor-name" class="form-control" required aria-required="true">
+                    <span class="error-message" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="doctor-email">Email</label>
+                    <input type="email" name="email" id="doctor-email" class="form-control" required
+                        aria-required="true">
+                    <span class="error-message" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="doctor-phone">Phone</label>
+                    <input type="text" name="phone" id="doctor-phone" class="form-control" required
+                        pattern="[0-9]{10,15}" aria-required="true" aria-describedby="doctor-phone-hint">
+                    <small id="doctor-phone-hint" class="form-hint">10-15 digits only</small>
+                    <span class="error-message" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="doctor-specialization">Specialization</label>
+                    <input type="text" name="specialization" id="doctor-specialization" class="form-control" required
+                        placeholder="e.g., Cardiology, Pediatrics" aria-required="true">
+                    <span class="error-message" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="doctor-availability">Availability</label>
+                    <input type="text" name="availability" id="doctor-availability" class="form-control" required
+                        placeholder="e.g., Mon-Fri 9AM-5PM" aria-required="true">
+                    <span class="error-message" role="alert"></span>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()"
+                        aria-label="Cancel and close form">Cancel</button>
+                    <button type="submit" class="btn btn-primary" aria-label="Save doctor information">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/doctors.js"></script>
+    <script>
+        // Initialize sidebar toggle and dark mode
+        document.addEventListener('DOMContentLoaded', () => {
+            App.initSidebar();
+            App.initDarkMode();
+        });
+    </script>
+</body>
+
+</html>
