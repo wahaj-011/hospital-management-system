@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/api.php",
+      "use": "@vercel-community/php"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "backend/api.php"
+    }
+  ],
+  "functions": {
+    "backend/api.php": {
+      "runtime": "@vercel-community/php@0.6.1"
+    }
+  }
+}
+
